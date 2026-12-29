@@ -314,16 +314,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .tarjeta div{padding:1.1rem 1.2rem 1.25rem}
 .tarjeta h3{font-size:1.02rem}
 .tarjeta p{font-size:.9rem;color:var(--marron-suave);margin-top:.35rem}
-/* Portada: el recorrido se funde con el fondo (sin marco). Celular: arriba y hacia abajo. Compu: a la derecha y hacia el texto. */
-.portada{position:relative;overflow:hidden;padding-top:0;background:var(--crema)}
-.portada-video{display:block;width:calc(100% + 2*var(--margen));max-width:none;margin:0 calc(-1*var(--margen));height:46svh;min-height:17rem;object-fit:cover;-webkit-mask-image:linear-gradient(#000 40%,transparent 88%);mask-image:linear-gradient(#000 40%,transparent 88%)}
-.portada-texto{position:relative;margin-top:-2.75rem}
-.portada .btn-borde{background:color-mix(in srgb,var(--blanco) 75%,transparent)}
+/* Portada: el recorrido, vertical, dentro de un arco como el de la puerta del jardín, apoyado en la banda de abajo. */
+.portada{padding-bottom:0;overflow:hidden}
+.portada .container{display:grid;gap:2.25rem}
+.arco{position:relative;width:min(76vw,19rem);margin:0 auto;padding:.75rem .75rem 0;background:#F08A5D;border-radius:50vw 50vw 0 0}
+.arco::before{content:"";position:absolute;z-index:-1;inset:-1.1rem -1.1rem 0;background:#FFE08A;border-radius:50vw 50vw 0 0}
+.portada .container{position:relative;z-index:0}
+.arco video{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:50vw 50vw 0 0;background:#EADFC8}
+.jugando span{display:inline-block}
+.jugando span:nth-child(1){color:#D3352B;transform:rotate(-5deg)}
+.jugando span:nth-child(2){color:#2E8B45;transform:translateY(.04em) rotate(3deg)}
+.jugando span:nth-child(3){color:#C2570C;transform:rotate(-3deg)}
+.jugando span:nth-child(4){color:#7A4FA0;transform:translateY(-.04em) rotate(4deg)}
+.jugando span:nth-child(5){color:#1F7A9C;transform:rotate(-4deg)}
+.jugando span:nth-child(6){color:#C2316B;transform:translateY(.03em) rotate(3deg)}
+.jugando span:nth-child(7){color:#2E8B45;transform:rotate(-3deg)}
+.jugando{white-space:nowrap}
 @media (min-width:900px){
-  .portada{display:flex;align-items:center;min-height:min(80vh,44rem);padding-top:2.5rem;padding-bottom:2.5rem}
-  .portada-video{position:absolute;right:0;top:0;margin:0;width:66%;height:100%;-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(#000 80%,transparent);mask-composite:intersect}
-  .portada-texto{width:100%;margin-top:0}
-  .portada-texto > *{max-width:31rem}
+  .portada .container{grid-template-columns:1fr auto;align-items:center;gap:4rem}
+  .portada-texto{max-width:34rem;padding-bottom:2.5rem}
+  .arco{width:min(22rem,46vh);margin-right:2.5rem;align-self:end}
 }
 .recorrido{scroll-margin-top:5rem}
 .moni{display:grid;gap:2rem;align-items:center}
@@ -384,15 +394,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <main>
 <!-- ============ INICIO ============ -->
 <section class="hero portada" id="hero">
-  <video id="loop" class="portada-video" poster="video/recorrido-loop.jpg" muted loop playsinline autoplay preload="auto" tabindex="-1" aria-label="Recorrido por el frente, las salas, la terraza y el parque del jardín"><source src="video/recorrido-loop-celu.mp4" type="video/mp4" media="(max-width: 899px)"><source src="video/recorrido-loop.mp4" type="video/mp4"></video>
-  <div class="container portada-texto">
+  <div class="container">
+   <div class="portada-texto">
     <span class="eyebrow">Escuela infantil en Villa Urquiza · desde 2004</span>
-    <h1 class="h1">Acá los niños crecen <span class="resalte">jugando</span>.</h1>
+    <h1 class="h1">Acá los niños crecen <span class="jugando" role="text" aria-label="jugando"><span aria-hidden="true">j</span><span aria-hidden="true">u</span><span aria-hidden="true">g</span><span aria-hidden="true">a</span><span aria-hidden="true">n</span><span aria-hidden="true">d</span><span aria-hidden="true">o</span></span>.</h1>
     <p class="lead">Recibimos niños de 45 días a 4 años y acompañamos la creatividad, la autonomía y la curiosidad de cada etapa.</p>
     <div class="cta-fila">
       <a class="btn btn-verde" data-cal="hero" href="#contacto">Quiero conocer el jardín</a>
       <a class="btn btn-borde" href="#recorrido">Ver el recorrido</a>
     </div>
+   </div>
+   <div class="arco"><video id="loop" data-src="video/recorrido-loop.mp4" poster="video/recorrido-loop.jpg" muted loop playsinline preload="none" tabindex="-1" aria-label="Recorrido por el frente, las salas, la terraza y el parque del jardín"></video></div>
   </div>
 </section>
 
@@ -996,7 +1008,14 @@ var cerca = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e
 document.querySelectorAll('.vid[data-click] video').forEach(function(v){ cerca.observe(v); });
 
 /* Quien pidió menos movimiento en su aparato ve el loop quieto */
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var lp = document.getElementById('loop'); lp.autoplay = false; lp.pause(); }
+/* El loop se baja entero antes de arrancar: mientras tanto se ve la foto, y después no se traba. */
+(function(){
+  var lp = document.getElementById('loop');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function ir(src){ lp.src = src; var p = lp.play(); if (p) p.catch(function(){}); }
+  fetch(lp.dataset.src).then(function(r){ if (!r.ok) throw 0; return r.blob(); })
+    .then(function(b){ ir(URL.createObjectURL(b)); }).catch(function(){ ir(lp.dataset.src); });
+})();
 
 /* Menú del celular: se cierra al elegir o al tocar afuera */
 var menu = document.getElementById('menu');
