@@ -348,9 +348,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .recorrido{scroll-margin-top:5rem}
 .moni{display:grid;gap:2rem;align-items:center}
 .moni .vid{width:100%;max-width:17rem;margin:0 auto}
-/* El botón va justo sobre el subtítulo que quedó grabado en ese cuadro */
+/* El botón va abajo para no tapar a Moni ni las manos */
 .moni .play{display:block}
-.moni .play span{position:absolute;left:50%;top:59.2%;transform:translate(-50%,-50%);width:auto;height:2.9rem;border-radius:99px;padding:0 1.35rem 0 1.1rem;background:#fff;display:flex;align-items:center;gap:.35rem;white-space:nowrap;font:600 .92rem Poppins,system-ui,sans-serif;color:var(--marron)}
+.moni .play span{position:absolute;left:50%;top:82%;transform:translate(-50%,-50%);width:auto;height:2.9rem;border-radius:99px;padding:0 1.35rem 0 1.1rem;background:#fff;display:flex;align-items:center;gap:.35rem;white-space:nowrap;font:600 .92rem Poppins,system-ui,sans-serif;color:var(--marron)}
 .moni .play svg{width:1.35rem;height:1.35rem;margin:0}
 @media (min-width:900px){.moni{grid-template-columns:17rem 1fr;gap:4rem;max-width:56rem}}
 .recorrido{display:grid;gap:2rem;align-items:center;margin-top:3rem}
@@ -446,7 +446,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <section class="section bg-2" id="moni">
   <div class="container moni">
     <div class="vid" data-click>
-      <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-portada.jpg?v=2" playsinline preload="none"></video>
+      <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-portada.jpg?v=3" playsinline preload="none"></video>
       <button class="play" type="button" aria-label="Ver el video de Moni"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver el video</span></button>
       <span class="etiqueta">Moni, directora</span>
     </div>
