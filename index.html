@@ -348,6 +348,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .recorrido{scroll-margin-top:5rem}
 .moni{display:grid;gap:2rem;align-items:center}
 .moni .vid{width:100%;max-width:17rem;margin:0 auto}
+/* El botón va justo sobre el subtítulo que quedó grabado en ese cuadro */
+.moni .play{display:block}
+.moni .play span{position:absolute;left:50%;top:59.2%;transform:translate(-50%,-50%);width:auto;height:2.9rem;border-radius:99px;padding:0 1.35rem 0 1.1rem;background:#fff;display:flex;align-items:center;gap:.35rem;white-space:nowrap;font:600 .92rem Poppins,system-ui,sans-serif;color:var(--marron)}
+.moni .play svg{width:1.35rem;height:1.35rem;margin:0}
 @media (min-width:900px){.moni{grid-template-columns:17rem 1fr;gap:4rem;max-width:56rem}}
 .recorrido{display:grid;gap:2rem;align-items:center;margin-top:3rem}
 .recorrido .vid{max-width:17rem;margin:0 auto;width:100%}
@@ -357,9 +361,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .cuidado{margin-top:1.4rem;display:grid;gap:.7rem}
 .cuidado li{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;font-size:.95rem;color:var(--marron-suave)}
 .cuidado li::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;background:var(--verde-cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/.9rem no-repeat}
-.docs{margin-top:.8rem;display:grid;gap:.45rem;font-size:.93rem;color:var(--marron-suave)}
-.docs li{padding-left:1.1rem;position:relative}
-.docs li::before{content:"";position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:var(--naranja)}
+.docs{margin-top:1.1rem;display:grid;gap:.55rem;font-size:.93rem;color:var(--marron-suave)}
+.docs li,.dato{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:center;line-height:1.4}
+.docs li i,.dato i{width:2.4rem;height:2.4rem;border-radius:.8rem;display:grid;place-items:center;font-style:normal;font-size:1.15rem;background:#FFF1C2}
+.docs li:nth-child(3n+2) i,.dato:nth-of-type(2) i{background:#E3F3E6}
+.docs li:nth-child(3n) i{background:#FDE3D6}
+.docs small{display:block;font-size:.82rem}
+.dato{font-size:.93rem;color:var(--marron-suave);margin-top:.7rem}
+.dato b{color:var(--marron)}
+.papeles{height:100%;display:flex;flex-direction:column}
+.papeles .docs{flex:1;align-content:space-evenly}
+.sin-clases{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.sin-clases li{background:var(--crema);border:1px solid var(--linea);border-radius:99px;padding:.35rem .8rem;font-size:.85rem;color:var(--marron-suave)}
+.panelito .sub{font-weight:600;color:var(--marron);margin-top:1.2rem}
+.panelito > p.aviso{display:flex;gap:.7rem;align-items:center;margin-top:1.2rem;padding:.8rem 1rem;border-radius:.9rem;background:#E3F3E6;font-size:.9rem;color:var(--marron)}
 .panelito{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:1.4rem 1.5rem}
 .panelito h3{font-size:1.05rem}
 .panelito > p{font-size:.93rem;color:var(--marron-suave);margin-top:.5rem}
@@ -431,8 +446,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <section class="section bg-2" id="moni">
   <div class="container moni">
     <div class="vid" data-click>
-      <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-salas-deambuladores.jpg" playsinline preload="none"></video>
-      <button class="play" type="button" aria-label="Ver el video de Moni"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-portada.jpg?v=2" playsinline preload="none"></video>
+      <button class="play" type="button" aria-label="Ver el video de Moni"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver el video</span></button>
       <span class="etiqueta">Moni, directora</span>
     </div>
     <div>
@@ -611,30 +626,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </div>
     <div class="cta-fila"><a class="btn btn-verde" data-cal="inscripcion" href="#contacto">Quiero consultar</a></div>
 
-    <div class="dos" style="align-items:start;margin-top:3rem;gap:1rem">
+    <div class="dos" style="align-items:stretch;margin-top:3rem;gap:1rem">
       <div>
-        <div class="panelito">
+        <div class="panelito papeles">
           <h3>Qué documentación hace falta</h3>
           <ul class="docs">
-            <li>Ficha personal y de salud</li>
-            <li>Partida de nacimiento</li>
-            <li>DNI del niño o niña y de los padres</li>
-            <li>Certificado de vacunación</li>
-            <li>Apto médico (lactarios, cada 2 meses; desde 1 año, cada 4)</li>
-            <li>Carnet de obra social</li>
+            <li><i aria-hidden="true">📝</i><span>Ficha personal y de salud</span></li>
+            <li><i aria-hidden="true">👶</i><span>Partida de nacimiento</span></li>
+            <li><i aria-hidden="true">🪪</i><span>DNI del niño o niña y de los padres</span></li>
+            <li><i aria-hidden="true">💉</i><span>Certificado de vacunación</span></li>
+            <li><i aria-hidden="true">🩺</i><span>Apto médico<small>Lactarios, cada 2 meses. Desde 1 año, cada 4.</small></span></li>
+            <li><i aria-hidden="true">💳</i><span>Carnet de obra social</span></li>
           </ul>
-          <p>Se carga completa en la app antes del primer día de adaptación.</p>
+          <p class="aviso"><span aria-hidden="true">📲</span><span>Se carga completa en la app antes del primer día de adaptación.</span></p>
         </div>
       </div>
       <div>
         <div class="panelito">
           <h3>Horarios y calendario</h3>
-          <p>Abrimos de lunes a viernes, de 7:30 a 17:55. Elegís una jornada de 3 a 10½ horas.</p>
-          <p>No hay clases en Semana Santa, el Día del Maestro, los feriados nacionales y no laborables, el 24 y el 31 de diciembre, las 6 jornadas de capacitación y el día del evento de fin de año.</p>
+          <div class="dato"><i aria-hidden="true">🕢</i><span><b>De 7:30 a 17:55</b><br>De lunes a viernes</span></div>
+          <div class="dato"><i aria-hidden="true">🧩</i><span><b>De 3 a 10½ horas</b><br>Elegís la jornada</span></div>
+          <p class="sub">Días sin clases</p>
+          <ul class="sin-clases">
+            <li>🐣 Semana Santa</li>
+            <li>🍎 Día del Maestro</li>
+            <li>🗓️ Feriados y no laborables</li>
+            <li>🎄 24 y 31 de diciembre</li>
+            <li>📚 6 jornadas de capacitación</li>
+            <li>🎉 Evento de fin de año</li>
+          </ul>
         </div>
         <div class="panelito">
           <h3>Aranceles e información general</h3>
-          <p>Cuotas por franja horaria, matrícula, materiales, uniforme y formas de pago.</p>
+          <div class="dato"><i aria-hidden="true">💰</i><span>Cuotas por franja horaria, matrícula, materiales, uniforme y formas de pago.</span></div>
           <div class="cta-fila" style="margin-top:1rem"><a class="btn btn-borde" data-que="aranceles" href="https://info.eljardindemoni.com.ar/">Ver aranceles</a></div>
         </div>
       </div>
