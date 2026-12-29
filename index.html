@@ -13,7 +13,9 @@
 <meta property="og:description" content="Desde 2004, para niños de 45 días a 4 años. Conocé la propuesta, las salas, el parque y los talleres.">
 <meta property="og:image" content="https://www.eljardindemoni.com.ar/img/sala-lila.jpg">
 <meta name="theme-color" content="#FFF9EA">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" as="image" href="video/recorrido-loop.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +96,15 @@ ul{margin:0;padding:0;list-style:none}
 .h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
 .h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700}
 .lead{color:var(--marron-suave);font-size:1.02rem;margin-top:.9rem;max-width:56ch}
-.resalte{background:linear-gradient(transparent 62%,var(--amarillo) 62%)}
+/* Palabra destacada con una letra de cada color, como los carteles del jardín */
+.letras{white-space:nowrap}
+.letras span{display:inline-block}
+.letras span:nth-child(6n+1){color:#D3352B;transform:rotate(-5deg)}
+.letras span:nth-child(6n+2){color:#2E8B45;transform:translateY(.04em) rotate(3deg)}
+.letras span:nth-child(6n+3){color:#C2570C;transform:rotate(-3deg)}
+.letras span:nth-child(6n+4){color:#7A4FA0;transform:translateY(-.04em) rotate(4deg)}
+.letras span:nth-child(6n+5){color:#1F7A9C;transform:rotate(-4deg)}
+.letras span:nth-child(6n+6){color:#C2316B;transform:translateY(.03em) rotate(3deg)}
 .falta{background:#fff1c2;color:#7a5200;font-size:.78em;font-weight:500;padding:.05rem .35rem;border-radius:4px}
 
 /* ---------- botones ---------- */
