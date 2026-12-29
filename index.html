@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://www.eljardindemoni.com.ar/img/sala-lila.jpg">
 <meta name="theme-color" content="#FFF9EA">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="video/recorrido-loop.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -313,6 +314,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .tarjeta div{padding:1.1rem 1.2rem 1.25rem}
 .tarjeta h3{font-size:1.02rem}
 .tarjeta p{font-size:.9rem;color:var(--marron-suave);margin-top:.35rem}
+/* Portada: el recorrido se funde con el fondo (sin marco). Celular: arriba y hacia abajo. Compu: a la derecha y hacia el texto. */
+.portada{position:relative;overflow:hidden;padding-top:0;background:var(--crema)}
+.portada-video{display:block;width:calc(100% + 2*var(--margen));max-width:none;margin:0 calc(-1*var(--margen));height:46svh;min-height:17rem;object-fit:cover;-webkit-mask-image:linear-gradient(#000 40%,transparent 88%);mask-image:linear-gradient(#000 40%,transparent 88%)}
+.portada-texto{position:relative;margin-top:-2.75rem}
+.portada .btn-borde{background:color-mix(in srgb,var(--blanco) 75%,transparent)}
+@media (min-width:900px){
+  .portada{display:flex;align-items:center;min-height:min(80vh,44rem);padding-top:2.5rem;padding-bottom:2.5rem}
+  .portada-video{position:absolute;right:0;top:0;margin:0;width:66%;height:100%;-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(#000 80%,transparent);mask-composite:intersect}
+  .portada-texto{width:100%;margin-top:0}
+  .portada-texto > *{max-width:31rem}
+}
+.recorrido{scroll-margin-top:5rem}
+.moni{display:grid;gap:2rem;align-items:center}
+.moni .vid{width:100%;max-width:17rem;margin:0 auto}
+@media (min-width:900px){.moni{grid-template-columns:17rem 1fr;gap:4rem;max-width:56rem}}
 .recorrido{display:grid;gap:2rem;align-items:center;margin-top:3rem}
 .recorrido .vid{max-width:17rem;margin:0 auto;width:100%}
 @media (min-width:900px){.recorrido{grid-template-columns:auto auto 1fr;gap:1.5rem}.recorrido .vid{width:15.5rem}.recorrido > div:last-child{padding-left:2rem}}
@@ -367,23 +383,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 <main>
 <!-- ============ INICIO ============ -->
-<section class="hero" id="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Escuela infantil en Villa Urquiza · desde 2004</span>
-      <h1 class="h1">Acá los niños crecen <span class="resalte">jugando</span>.</h1>
-      <p class="lead">Recibimos niños de 45 días a 4 años y acompañamos la creatividad, la autonomía y la curiosidad de cada etapa.</p>
-      <div class="cta-fila">
-        <a class="btn btn-verde" data-cal="hero" href="#contacto">Quiero conocer el jardín</a>
-        <a class="btn btn-borde" href="#propuesta">Ver la propuesta</a>
-      </div>
-    </div>
-    <div class="hero-vid">
-      <div class="vid" data-auto>
-        <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-salas-deambuladores.jpg" muted loop playsinline autoplay preload="metadata"></video>
-        <span class="etiqueta">Moni, directora</span>
-        <button class="sonido" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Escuchar a Moni</span></button>
-      </div>
+<section class="hero portada" id="hero">
+  <video id="loop" class="portada-video" src="video/recorrido-loop.mp4" poster="video/recorrido-loop.jpg" muted loop playsinline autoplay preload="auto" tabindex="-1" aria-label="Recorrido por el frente, las salas, la terraza y el parque del jardín"></video>
+  <div class="container portada-texto">
+    <span class="eyebrow">Escuela infantil en Villa Urquiza · desde 2004</span>
+    <h1 class="h1">Acá los niños crecen <span class="resalte">jugando</span>.</h1>
+    <p class="lead">Recibimos niños de 45 días a 4 años y acompañamos la creatividad, la autonomía y la curiosidad de cada etapa.</p>
+    <div class="cta-fila">
+      <a class="btn btn-verde" data-cal="hero" href="#contacto">Quiero conocer el jardín</a>
+      <a class="btn btn-borde" href="#recorrido">Ver el recorrido</a>
     </div>
   </div>
 </section>
@@ -396,6 +404,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <div class="stat"><b>3 a 10½ hs</b><span>Jornada a tu medida</span></div>
   </div>
 </div>
+
+<!-- ============ MONI ============ -->
+<section class="section bg-2" id="moni">
+  <div class="container moni">
+    <div class="vid" data-click>
+      <video src="video/moni-salas-deambuladores.mp4" poster="video/moni-salas-deambuladores.jpg" playsinline preload="none"></video>
+      <button class="play" type="button" aria-label="Ver el video de Moni"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <span class="etiqueta">Moni, directora</span>
+    </div>
+    <div>
+      <span class="eyebrow">Conocé a Moni</span>
+      <h2 class="h2">Moni te cuenta cómo es el jardín.</h2>
+      <p class="lead">Las salas, los horarios y cómo nos organizamos, contado por ella.</p>
+      <div class="cta-fila"><a class="btn btn-verde" data-cal="moni" href="#contacto">Quiero consultar</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ PROPUESTA ============ -->
 <section class="section" id="propuesta">
@@ -436,7 +461,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <img src="img/parque-cubiertas.jpg" width="720" height="540" loading="lazy" alt="Cubiertas de colores en el parque">
       <img src="img/sala-mesas.jpg" width="720" height="540" loading="lazy" alt="Sala con mesas y juegos de encastre">
     </div>
-    <div class="recorrido">
+    <div class="recorrido" id="recorrido">
       <div class="par">
         <div class="vid" data-click data-que="video_recorrido">
           <video src="video/recorrido.mp4" poster="video/recorrido.jpg" playsinline preload="none"></video>
@@ -609,7 +634,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         <a data-que="instagram" href="https://www.instagram.com/eljardindemoni/" target="_blank" rel="noopener"><small>Instagram</small>@eljardindemoni</a>
       </div>
     </div>
-    <img class="foto" src="img/frente.jpg" width="720" height="540" loading="lazy" alt="Frente del jardín, con el cartel de la casita roja">
+    <img class="foto" src="img/moni-puerta.jpg" width="720" height="620" loading="lazy" style="aspect-ratio:7/6" alt="Moni abre la puerta del jardín y sonríe">
   </div>
 </section>
 </main>
@@ -965,6 +990,13 @@ form.addEventListener('submit', function(e){
     console.log('[WhatsApp pendiente] Mensaje que se enviaría:', texto);
   }
 });
+
+/* Videos con play: al acercarse se baja solo el comienzo del archivo, así arrancan apenas los tocan. */
+var cerca = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.preload = 'metadata'; cerca.unobserve(e.target); } }); }, { rootMargin: '500px 0px' });
+document.querySelectorAll('.vid[data-click] video').forEach(function(v){ cerca.observe(v); });
+
+/* Quien pidió menos movimiento en su aparato ve el loop quieto */
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var lp = document.getElementById('loop'); lp.autoplay = false; lp.pause(); }
 
 /* Menú del celular: se cierra al elegir o al tocar afuera */
 var menu = document.getElementById('menu');
